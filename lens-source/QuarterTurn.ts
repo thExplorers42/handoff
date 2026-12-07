@@ -1265,7 +1265,7 @@ export class QuarterTurn extends BaseScriptComponent {
       this.rigRoot.getTransform().setLocalScale(vec3.one().uniformScale(grow));
       // Onboarding: the title, then a greeting, then the first lesson.
       const t = this.arriveTime;
-      this.status.text = t > 0.7 ? "Quarter Turn" : "";
+      this.status.text = t > 0.7 ? "Handoff" : "";
       this.prompt.text = t > 2.4 ? "Learn it from a ghost hand." : "";
       if (t >= ARRIVE_SECONDS) {
         this.rigRoot.getTransform().setLocalScale(vec3.one());

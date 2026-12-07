@@ -1,60 +1,67 @@
 # Quarter Turn verification
 
-**Build:** the [Lens Studio project](Quarter%20Turn/Quarter%20Turn.esproj) was made in Lens Studio 5.25.1 with the Spectacles target, SIK (InteractionKit 4.0.0), UI Kit and LEAF. Its sources are mirrored in [lens-source/](lens-source/).
+Build checked on 8 Dec 2026 in Lens Studio 5.25.1, using Spectacles Interactive Preview with the built-in "Evening Room" simulated room. **The build hasn't been tested on Spectacles hardware.** Everything below comes from Preview, LEAF's simulated hand, or the CLAD lens-evaluation.
 
-**Preview:** SPECS Interactive Preview ("Preview 1"), using the built-in evening street environment.
-
-**Date:** 7 Dec 2026 (IST).
-
-Every criterion below comes from [devpost/design-brief.md](devpost/design-brief.md). Each was checked three ways:
-- **LEAF:** the `quarter_turn_lesson` scenario in [QuarterTurnScenario.ts](lens-source/QuarterTurnScenario.ts).
-- **MCP:** Preview screenshots of each state, captured with the SIK hand-simulation tool.
-- **Mouse:** a raw screen recording of a real-mouse run, recorded with macOS screencapture while I drove the cursor with synthetic mouse events.
+Older evidence from the earlier build (the procedural rig, the street scene, a 4-step-only flow and a screen-region recording) has moved to `evidence/superseded/` and `evidence/rig/superseded/`. That evidence no longer describes this build.
 
 ## Criterion map
 
-| # | Criterion | LEAF (automated) | Interactive Preview (visual) | Result |
-|---|---|---|---|---|
-| 1 | Start state and labeled stand-in | Fixture label, fixture note, status, onboarding line, and Start practice enabled | [intro](evidence/rig/shots/final-01-intro.png); stays in place from both sides: [right](evidence/rig/shots/final-11-side-view.png), [left](evidence/rig/shots/final-12-left-view.png) | Pass. World-locking and readability from the side are visual only. |
-| 2 | Signature moment: ghost demo and handover | Ghost hand enabled, isolator turned more than 47° mid-demo, ghost disabled at handover, isolator back at ON, "Your turn", step dot on the isolator | [ghost at the isolator](evidence/rig/shots/final-02-ghost-step1.png), [your turn](evidence/rig/shots/final-03-your-turn.png) | Pass |
-| 3 | Wrong-order block and partial-move hint | Exact reason text, coral ring on the plug, plug offset < 0.01 after the shake, partial turn held with the hint text | [block](evidence/rig/shots/final-04-guided-block.png); hint in the [mouse recording](evidence/rig/recording/mouse-run-contact-sheet.png) | Pass |
-| 4 | Show me again | Ghost re-enabled, then handover again | Mouse recording at about 11 s | Pass |
-| 5 | Guided round, four steps | OFF (quarter turn), OUT (+8 cm), IN, ON in order, status "Guided round complete · 4 / 4", pip 4 lit | [step 3](evidence/rig/shots/final-05-step3-done.png), [guided complete](evidence/rig/shots/final-06-guided-done.png) | Pass |
-| 6 | Memory round, whisper after a slip only | No ghost or step dot at start; slip shows the block, ghost whisper and hint dot; no ghost on later steps | [memory start](evidence/rig/shots/final-07-memory-start.png), [slip and whisper](evidence/rig/shots/final-08-memory-block.png) | Pass. The faint rehearsal motion is visual only. |
-| 7 | Summary and Start over | "Memory round complete", "4 / 4 steps · 1 retry", "Retry at step 1 · Turn the isolator OFF", amber pip 1, then a full reset | [summary](evidence/rig/shots/final-09-summary.png), [start over](evidence/rig/shots/final-10-start-over.png) | Pass |
+| Criterion | Evidence |
+|---|---|
+| A labeled stand-in: "SIMULATED PRACTICE RIG · Generic steps · not for real equipment" | LEAF C1; `evidence/rig/shots/framing.png` |
+| Arrival, then title, greeting and lesson intro | LEAF C1 (waits for the arrival, then checks the intro text) |
+| Lesson library: Lesson 2 reskins the same rig from data (VALVE / HOSE / SHUT) | LEAF C2 |
+| Trace: the ghost hand turns the real part, fades and hands over ("Your turn") | LEAF C3; `evidence/rig/shots/crafted-hands.png` (ghost hand pose check) |
+| Out-of-order move is blocked in place with a reason, and nothing moves | LEAF C4 |
+| A partial move leaves the part in place, with a hint | LEAF C5 |
+| Show me again replays the ghost | LEAF C6 |
+| Follow: the ghost leads on the right part, and a slip is blocked | LEAF C8 |
+| From memory: no ghost; a slip gets a block and a whisper of the ghost | LEAF C9 |
+| Summary at the rig, the finale burst, and Start over back to the intro | LEAF C10 |
+| Record a lesson: an expert performs moves once; pips light; Save adds "Lesson 3 of 3" | LEAF C11 |
+| The ghost teaches the recording back with the recorded timing; a block uses the recorded order | LEAF C12 |
+| Crafted 3D rig: Blender build, bevels, baked lighting and AO, CC0 PBR textures | `tools/blender/build_rig.py`; `evidence/visual-upgrade/after-blender-rig-bake.png`; in Lens: `evidence/rig/shots/framing.png` |
+| Before and after | `evidence/visual-upgrade/before-*.png` vs `after-*.png` |
+| Sound: hum, arrival, tick, lock, block, record start/stop, finale (spatial per part) | `evidence/audio/SOUNDS.md`; wired as script inputs. Audible playback is checked by ear in the recording only. |
 
-**Visual or device-only checks**
-- **Checked visually in Preview:** text and markings stay readable at the default 1 m pose. Nothing important relies on dark content. Feedback sits in a strip below the parts, so it never covers the part in use. The ghost stays readable against the evening room.
-- **Device-only, untested:** real hand-tracking grab and drag, comfort at the low-arm working height, legibility on the additive display in bright rooms, and the 32°×37° field of view on glasses.
+## LEAF runs (final build)
 
-## LEAF runs
+Scenario `quarter_turn_lesson` (`lens-source/QuarterTurnScenario.ts`, 12 checkpoints C1–C12) ran in Preview through LEAF's simulated hand:
 
-All 15 scenario runs on 7 Dec are recorded: results in `evidence/rig/leaf-run-N.json`, log excerpts in [leaf-runs.log](evidence/rig/leaf-runs.log) and [leaf-final-runs-13-15.log](evidence/rig/leaf-final-runs-13-15.log).
+| Run | Start | End | Result |
+|---|---|---|---|
+| 1 | 00:40:19 | 00:41:09 | passed |
+| 2 | 00:41:25 | 00:42:14 | passed |
+| 3 | 00:42:20 | 00:43:09 | passed |
+| 4 (after moving the rig back for framing) | 00:55:45 | 00:56:39 | passed |
 
-| Runs | Outcome | Cause and fix |
-|---|---|---|
-| 1 | Failed | The test's partial drag was too small to cross SIK's drag threshold. Retuned. |
-| 2 | Failed | The test read the plug's position during the deliberate "no" shake. The test now waits 600 ms. |
-| 3 | Passed | |
-| 4 | Failed | My MCP client timed out after 45 s, and I moved the Preview camera while the scenario was still dragging. This was my interference. The client timeout is now 180 s. |
-| 5 | Passed | |
-| 6 | Failed | One simulated drag stopped short. Instrumentation showed LEAF delivering 2 to 11 drag updates per identical call. |
-| 7–9 | Passed | Runs 8 and 9 were on an instrumented build with a temporary log line, since removed. |
-| 10 | Failed | The partial drag produced zero updates. The test now repeats short drags, up to 3 times, until the part moves or reaches its mark, the way a learner keeps dragging. |
-| 11–15 | Passed | Runs 13–15 passed back to back on the final Lens and final scenario code, in about 40 s each. |
+Runs 1–3 are the three-in-a-row sign-off. Run 4 re-checked the build after the framing change.
+- **Logs:** `evidence/rig/leaf-final-runs.log`; run results in `evidence/rig/leaf-run-{1..4}.json`.
+- **Known LEAF quirk:** a simulated drag delivers a variable number of updates (2–11 observed). The scenario repeats a drag, up to 3 times, until the part reaches its mark, the way a learner would keep pushing. It logs when a retry was needed.
 
-The Lens itself didn't change between the run-5 pass and the final runs, apart from removing the temporary log line. The changes were to the test's drag calibration.
+## CLAD lens-evaluation (medium)
 
-## Real-mouse run (raw recording)
+`evidence/lens-eval/` holds `internal_report.md`, `evaluation_summary.json`, `judges.json`, `overview.png` and `evaluation_improvements.md`.
 
-- [quarter-turn-mouse-raw.mov](evidence/rig/recording/quarter-turn-mouse-raw.mov), 78 s, no edits, plus a [contact sheet](evidence/rig/recording/mouse-run-contact-sheet.png).
-- The run went: Start, ghost demo, wrong-part block, partial-turn hint, Show me again, four guided steps, memory round with a slip and whisper, the summary "4 / 4 steps · 1 retry", then Start over.
-- On the first attempt, a click on **Try without the ghost** didn't register. The helper had jumped the cursor and clicked within 30 ms, before the Preview's hand ray settled on the button. I slowed the helper to 350 ms of hover and a 140 ms press, then re-recorded the whole run cleanly. The Lens didn't change.
+- **Panel:** 6.0 from one numeric judge (critic 6). The scientist withheld a score because the single overview frame was taken after the ghost had handed over, which left interaction fidelity unassessed.
+- **No major Lens blockers** were found within that coverage.
+
+Findings and what was done:
+- **F-3, rig too wide and close:** fixed by moving the rig back (z −128 → −146). See `framing.png`; LEAF run 4 passed after the change.
+- **F-4, see-through layers over the bench:** partly an effect of the preview's additive-display simulation. The light rig surfaces and labels were kept bright for the additive display.
+- **F-5, buttons inactive during the 4.2 s arrival:** by design. The buttons are hidden, not shown disabled, until the arrival ends.
+- **F-1 and F-2** (ghost and later stages not captured) are coverage limits of a medium run. LEAF C3–C12 and the film recording cover them.
+
+## Recording
+
+- **Method:** window-only recording with ScreenCaptureKit's `desktopIndependentWindow` filter on this project's Lens Studio window only (`tools/wincap/winrec.swift`). Nothing else on screen can enter the capture.
+- **Main take:** `evidence/recording/handoff-raw-2.mov` (98 s), with beat timecodes in `handoff-raw-2-events.md`. It covers arrival, Record a lesson, Save, the ghost teaching the recording back (Trace), Follow ("The ghost is letting go"), From memory with one slip (block and whisper), and the summary with the finale.
+- **Input:** LEAF film take `QuarterTurnFilmB` (`lens-source/QuarterTurnFilmB.ts`), driven by LEAF's simulated hand and paced for viewing. LEAF's own HUD line is visible at the top of the Preview, and the take ended "PASSED".
+- **Earlier partial take:** `handoff-raw.mov`. Its Preview stopped repainting after 47 s, so only 0–46 s are usable.
+- **Frame check:** contact sheets at 1 frame per 3 s and 1 frame per 1 s showed only Lens Studio content. Stills are in `evidence/recording/stills/`.
 
 ## Tool notes
 
-- Lens Studio ran as my own instance, pid 85171, on MCP port 50041. Every write first checked through MCP that the open project path was inside this worktree.
-- The shared GUI lock was held only during mouse work and released straight after.
-- The ls-clad 1.1.0 plugin wasn't loaded in this Claude session. I followed its skill files directly from the installed 1.1.0 cache.
-- The first build, a single dial with a slider, has its evidence in the top level of [evidence/](evidence/) and its notes in [prototype/VERIFICATION.md](prototype/VERIFICATION.md).
-- An unfinished two-part draft with side sliders, written by the earlier Codex run and never verified, is kept in [evidence/rig/v1-slider/](evidence/rig/v1-slider/).
+- **MCP:** helper scripts drive this project's Lens Studio instance only (compile, refresh, scene and asset GraphQL, LEAF runs, panel screenshots).
+- **Build:** the Blender build runs headless (`nice`, 4 threads, 64 samples, 1k bakes). The GLBs are imported once.
+- **Materials:** the crafted meshes are drawn with an unlit material and their baked lighting texture. They are authored in metres and scaled ×100 in the rig.

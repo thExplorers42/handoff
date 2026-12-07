@@ -59,7 +59,7 @@ Generated offline with CLAD `build-sfx`: arrival, a low workshop hum, a tick, a 
 9. **Lesson library:** choosing Lesson 2 relabels the rig as a valve (SHUT / OPEN) and a hose coupling (OFF / ON), and its steps run through the same three stages.
 10. **Record a lesson:** an expert run of the steps is recorded. On playback, the ghost repeats each recorded move on the right part, in the recorded direction and with the recorded motion, through Trace, Follow and From memory. Nothing is saved after the session ends.
 
-TODO(lead): map each criterion to LEAF results and Preview captures in VERIFICATION.md.
+Each criterion is mapped to LEAF checkpoints and Preview captures in [VERIFICATION.md](../VERIFICATION.md).
 
 ## Out of scope (future directions)
 

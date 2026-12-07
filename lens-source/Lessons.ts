@@ -76,7 +76,11 @@ export function recordedLesson(base: Lesson, moves: { part: Part; from: number; 
     names: base.names,
     positions: base.positions,
     recorded: true,
-    steps: moves.map((move, index) => ({
+    steps: moves.map((move, index) => {
+      // When the expert's move matches the base lesson's step at the same place, keep its wording.
+      const known = base.steps[index];
+      const same = known && known.part === move.part && known.from === move.from && known.to === move.to;
+      return same ? { ...known, curve: move.curve, seconds: move.seconds } : {
       part: move.part,
       name: verb(move.part, move.to),
       hint: "Keep going: to " + base.positions[move.part][move.to],
@@ -86,6 +90,7 @@ export function recordedLesson(base: Lesson, moves: { part: Part; from: number; 
       block: "Recorded order:\nstep " + (index + 1) + " is the " + base.names[move.part].toLowerCase() + ".",
       curve: move.curve,
       seconds: move.seconds,
-    })),
+    };
+    }),
   };
 }

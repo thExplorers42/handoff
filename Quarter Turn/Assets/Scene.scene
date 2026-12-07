@@ -8,7 +8,7 @@
     - !<own> 79f8c705-4835-4f3a-9351-ddb4584c953c
     - !<own> 626b4abf-ecb2-46dd-97aa-83c735b5fd69
     - !<own> f4e8cee3-25b9-4153-8136-91888a99abb5
-    - !<own> fa9f24ee-d159-4823-8485-6d1743683b9e
+    - !<own> f924ef33-7085-4f5b-927a-f2bfda730278
   layers: !<Layers/267ee9a7-aff2-4f9d-9a49-f71214747d03>
     userLayers:
       - id: 1
@@ -532,6 +532,22 @@
     []
   Components:
     []
+- !<ScriptComponent/24243ae9-cba7-4f92-916f-77d7451aa90c>
+  PrefabRemaps:
+    []
+  Name: MessagingBridge
+  Enabled: true
+  ScriptAsset: !<reference> 9aa407db-2872-4afc-a162-cf7faf2a0f29
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      {}
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/264571d0-f879-411b-8deb-ff6d9921317f>
   PrefabRemaps:
     []
@@ -1431,22 +1447,6 @@
   ScriptInputs:
     "":
       _theme: System3
-  ScriptTypes:
-    "":
-      {}
-- !<ScriptComponent/8795c042-d22e-4d86-8448-b52a8c945443>
-  PrefabRemaps:
-    []
-  Name: MessagingBridge
-  Enabled: true
-  ScriptAsset: !<reference> 9aa407db-2872-4afc-a162-cf7faf2a0f29
-  ScriptInputsDefault:
-    {}
-  ScriptTypesDefault:
-    {}
-  ScriptInputs:
-    "":
-      {}
   ScriptTypes:
     "":
       {}
@@ -2515,7 +2515,7 @@
     - !<own> a7526b33-fca3-4f28-8e32-b0e9aa13c4b4
   Components:
     []
-- !<SceneObject/fa9f24ee-d159-4823-8485-6d1743683b9e>
+- !<SceneObject/f924ef33-7085-4f5b-927a-f2bfda730278>
   PrefabRemaps:
     []
   Name: LEAF Plugin Bridge
@@ -2529,7 +2529,7 @@
   Children:
     []
   Components:
-    - !<own> 8795c042-d22e-4d86-8448-b52a8c945443
+    - !<own> 24243ae9-cba7-4f92-916f-77d7451aa90c
 - !<SceneObject/fcc185fc-4e88-4e9e-9c71-40bd83b1b0ed>
   PrefabRemaps:
     []

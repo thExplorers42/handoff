@@ -2,11 +2,15 @@
 status: draft, not submitted
 ---
 
-# Quarter Turn: Devpost submission draft
+# Handoff: Devpost submission draft
 
-**Tagline:** Learn it from a ghost hand. Teach it by doing it once.
+(Lens Studio project folder: `Quarter Turn/`. Full write-up: [WRITEUP.md](WRITEUP.md). Gallery captions: [gallery-captions.md](gallery-captions.md).)
 
-**Short description (for the form):** Quarter Turn is a Spectacles Lens for learning hands-on procedures. A ghost hand shows each move on the part, then lets go as you keep up. An expert can record a new lesson by doing it once. Built for first-time learners and the people who teach them. Runs in Lens Studio Preview; not tested on device.
+Team: Saurabh Gupta, Shiwani Mishra
+
+**Tagline:** Skills, passed hand to hand.
+
+**Short description (for the form):** Handoff is a Spectacles Lens for learning hands-on procedures. A ghost hand shows each move on the part, then lets go as you keep up. An expert can record a new lesson by doing it once. Built for first-time learners and the people who teach them. Runs in Lens Studio Preview with a mouse or LEAF's simulated hand; not tested on device.
 
 ## Inspiration
 Most hands-on skills pass from one person's hands to another's. The expert shows you once, then watches you try. Video can't do that. It shows someone else's hands, somewhere else, and never says "not that one, not yet". Glasses can put the move on the part in front of you, at real scale, and leave your hands free.
@@ -23,7 +27,7 @@ Wrong-order moves are blocked at the part, with the reason right there. A summar
 
 **Lesson library:** lessons are JSON data on one engine. Lesson 1, "Isolate & reseat", runs on the isolator and plug. Lesson 2, "Pump valve & hose", reskins the same rig as a quarter-turn valve and a hose coupling. Both are generic and fictional.
 
-**Record a lesson:** an expert does the steps once with grab and drag. The Lens records each move's part, direction and motion curve, and replays them as a new ghost-hand lesson with all three stages. It works fully in Lens Studio Preview. Recordings last for the session only.
+**Record a lesson:** an expert does 2 to 6 moves once with grab and drag (mouse or LEAF's simulated hand in Preview). The Lens records each move's part, direction and a 16-sample motion curve, and replays them as a new ghost-hand lesson with all three stages. It works fully in Lens Studio Preview. Recordings last for the session only.
 
 **Feel:** a graceful arrival, onboarding in sequence (title, greeting, first instruction on the part), a quiet workshop hum, and spatial sounds from each part.
 
@@ -36,7 +40,7 @@ First-time learners of a short hands-on procedure, and the experienced people wh
 - **Lens Studio MCP:** RecompileTypeScript, RunAndCollectLogs, CapturePanelScreenshot, PreviewInteract, MovePreviewCamera, PreviewPanelTool (to pick the Evening Room preview scene), scene-graphql and asset-graphql (to wire inputs and build the Uber PBR rim-light material for the ghost hand), and LEAF list and run.
 - **Crafted assets:** a new Blender 5.2 script with bevels, smooth shading and CC0 PBR textures. It bakes light and ambient occlusion in Cycles into one texture per asset and exports three GLBs. The Lens draws them unlit, so they stay bright on the additive display.
 - **The ghost hand:** Snap's Interaction Kit hand mesh, posed in script, translucent, with a rim glow.
-- **LEAF:** automated scenarios drive the loop with a simulated hand. TODO(lead): final pass count.
+- **LEAF:** automated scenarios drive the loop with a simulated hand. The full scenario passed 3 runs in a row on the final build (4 of 4 in total).
 
 ## Challenges we ran into
 - **Additive display:** dark colours turn transparent. We rebuilt the rig in bright, baked, unlit textures.
@@ -62,11 +66,11 @@ First-time learners of a short hands-on procedure, and the experienced people wh
 - Real equipment, medical or first-response training are future directions only. They would need qualified oversight and validation.
 
 ## Built with
-Lens Studio 5.25.1, Spectacles, CLAD (ls-clad 1.1.0), Lens Studio MCP, LEAF, Spectacles Interaction Kit, UI Kit, TypeScript, Blender 5.2, Poly Haven and ambientCG CC0 textures.
+Lens Studio 5.25.1, Spectacles, CLAD (ls-clad 1.1.0), Lens Studio MCP, Claude Code, plan-lens, Spectacles Interaction Kit (SIK), Spectacles UI Kit, LEAF, TypeScript, Blender 5.2, Poly Haven (CC0), ambientCG (CC0), CLAD build-sfx, Azure AI Foundry TTS (film narration)
 
 ## Links (fill in at submission)
-- Repo: TODO(lead) (must include `Quarter Turn/` and `devpost/` at the root)
-- Video (YouTube, public, under 3 min): TODO(lead)
+- Repo: github.com/thExplorers42/handoff (must include `Quarter Turn/` and `devpost/` at the root)
+- Video (YouTube, public, under 3 min): TODO(video-url)
 
 ## Disclosures
 - Built during the hackathon with AI coding agents (Codex, then Claude), using CLAD and the Lens Studio MCP.
@@ -75,5 +79,5 @@ Lens Studio 5.25.1, Spectacles, CLAD (ls-clad 1.1.0), Lens Studio MCP, LEAF, Spe
 - Third-party assets: CC0 textures (Poly Haven Wood Table 001; ambientCG PaintedMetal004, Metal009, Rubber004, Plastic006) and Snap's Interaction Kit, UI Kit and LEAF packages. See CREDITS.md.
 - Sounds were generated offline with CLAD `build-sfx`.
 - The preview background is Lens Studio's built-in "Evening Room", a simulated room.
-- The video uses window-only capture of Lens Studio Preview. TODO(lead): say whether input was a hand-driven mouse or scripted, and any speed-ups or AI voice.
+- The video uses window-only capture of Lens Studio Preview (ScreenCaptureKit window filter). The input is LEAF's scripted simulated hand, not a person's hand, and "expert" and "learner" are roles. Nothing is sped up; in the split screen, the left side holds its last frame for a few seconds so both halves stay in step. The narration is AI TTS (Azure Foundry gpt-4o-mini-tts), and the music is original and generated by code. The room and rig are simulated. It hasn't been tested on Spectacles hardware.
 - Not tested on device.
