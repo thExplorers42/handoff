@@ -6,7 +6,9 @@
 
 [![Handoff film thumbnail](devpost/video/thumbnail.png)](TODO(video-url))
 
-**[Watch the film (1:37)](TODO(video-url))**
+**[Watch the film](TODO(video-url))**
+
+**Skills passed hand to hand, so anyone, anywhere, can learn a trade by looking at the machine.** Handoff is our step toward a global skill-share layer. This build is the first honest piece of it: a labeled practice rig in Lens Studio Preview.
 
 Planned with plan-lens, built by CLAD through the Lens Studio MCP, tested with LEAF.
 

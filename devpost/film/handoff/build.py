@@ -14,7 +14,7 @@ ap.add_argument('--nice', default='')
 A = ap.parse_args()
 cut = json.load(open(A.cut)); os.makedirs(A.out, exist_ok=True)
 W, H, FPS = 1920, 1080, 30
-CARDS = os.path.join(HERE, 'cards'); VO = os.path.join(HERE, 'vo')
+CARDS = os.path.join(HERE, 'cards'); VO = os.path.join(HERE, cut.get('vo_dir', 'vo'))
 cw, ch, cx, cy = cut['crop']
 NICE = shlex.split(A.nice)
 
@@ -103,7 +103,14 @@ def render(k, s, path):
         o_ins, o_fl, last = overlay_chain('base', ovs, 1 + 2 * n, d)
     elif s['type'] == 'card':
         ins = ['-loop', '1', '-framerate', str(FPS), '-t', f'{d:.3f}', '-i', os.path.join(CARDS, s['png'])]
-        fl.append(f"[0:v]scale=w='trunc({W}*(1+0.035*t/{d:.3f})/2)*2':h=-2:eval=frame:flags=bicubic,crop={W}:{H},setsar=1[base]")
+        z = s.get('zoom', 0.035); fi = s.get('fade', 0.0)
+        if s.get('pan'):
+            v = f"[0:v]crop={W}:{H}:x='(iw-{W})*(0.5-0.5*cos(PI*t/{d:.3f}))':y=0,setsar=1"
+        else:
+            v = f"[0:v]scale=w='trunc({W}*(1+{z}*(0.5-0.5*cos(PI*t/{d:.3f})))/2)*2':h=-2:eval=frame:flags=bicubic,crop={W}:{H},setsar=1"
+        if s.get('grain'): v += ',vignette=angle=PI/5,noise=alls=7:allf=t'
+        if fi: v += f',fade=t=in:d={fi}:color={s.get("fadecol","0x120f0c")},fade=t=out:st={d - fi:.3f}:d={fi}:color={s.get("fadecol","0x120f0c")}'
+        fl.append(v + '[base]')
         fl.append(f'anullsrc=r=48000:cl=stereo,atrim=duration={d:.3f}[aout]')
         o_ins, o_fl, last = overlay_chain('base', s.get('overlays', []), 1, d)
     elif s['type'] == 'hold':   # a held real frame (end card sits on it)

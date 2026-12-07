@@ -15,14 +15,14 @@ def font(size, face='heavy'):
     return ImageFont.truetype(AV, size, index={'bold': 0, 'demi': 2, 'medium': 5, 'regular': 7, 'heavy': 8, 'ultralight': 10}[face])
 MONO = lambda s: ImageFont.truetype('/System/Library/Fonts/Menlo.ttc', s, index=0)
 
-BG = (21, 22, 26); CREAM = (246, 240, 230); GOLD = (242, 184, 75); CORAL = (255, 122, 107); DIM = (150, 150, 158); TEAL = (120, 214, 205)
+BG = (21, 22, 26); CREAM = (58, 63, 60); GOLD = (190, 118, 18); CORAL = (226, 96, 70); DIM = (128, 134, 128); TEAL = (24, 132, 122)
 
 def save(img, name): img.save(os.path.join(OUT, name)); print(name)
 
 def shadowed(layer):
     """Soft drop shadow under the text layer so type reads on any frame."""
     a = layer.split()[3].filter(ImageFilter.GaussianBlur(10))
-    sh = Image.new('RGBA', layer.size, (0, 0, 0, 0)); sh.putalpha(a.point(lambda v: int(v * 0.7)))
+    sh = Image.new('RGBA', layer.size, (0, 0, 0, 0)); sh.putalpha(a.point(lambda v: int(v * 0.12)))
     out = Image.new('RGBA', layer.size, (0, 0, 0, 0)); out.alpha_composite(sh, (4, 6)); out.alpha_composite(layer)
     return out
 
@@ -68,13 +68,13 @@ def split_labels():
         t1 = k + '  '; w1 = d.textlength(t1, font=f1); w2 = d.textlength(v, font=f2)
         x = cx - (w1 + w2) / 2
         d.text((x, 22), t1, font=f1, fill=col); d.text((x + w1, 32), v, font=f2, fill=CREAM)
-    d.rectangle((W // 2 - 2, 90, W // 2 + 1, H - 30), fill=(255, 255, 255, 40))
+    d.rectangle((W // 2 - 2, 90, W // 2 + 1, H - 30), fill=(58, 63, 60, 60))
     return shadowed(img)
 save(split_labels(), 's_labels.png')
 # Per-step tag on the spine: the same move on both sides.
 for n, (name, col) in enumerate((('OFF', CORAL), ('OUT', CREAM), ('IN', CREAM), ('ON', GOLD)), 1):
     img = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
-    d.rounded_rectangle((W // 2 - 120, H - 150, W // 2 + 120, H - 50), radius=50, fill=(21, 22, 26, 235), outline=col + (255,), width=4)
+    d.rounded_rectangle((W // 2 - 120, H - 150, W // 2 + 120, H - 50), radius=50, fill=(252, 252, 249, 240), outline=col + (255,), width=4)
     f = font(54, 'heavy'); t = f'{n}  {name}'; tw = d.textlength(t, font=f)
     d.text((W // 2 - tw / 2, H - 140), t, font=f, fill=col)
     save(img, f's_step{n}.png')

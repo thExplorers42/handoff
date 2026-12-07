@@ -13,6 +13,8 @@ Team: Saurabh Gupta, Shiwani Mishra · Repo: github.com/thExplorers42/handoff ·
 
 ## Inspiration
 
+**The mission.** A global skill-share layer: ghost-hand lessons for physical trades like fixing water pumps or wiring solar panels, so anyone, anywhere, can learn a trade by looking at the machine. Handoff is a first step, on a simulated practice rig.
+
 **There aren't enough people who can fix things.** Solar panels, pumps, medical machines: the skill to look after them mostly lives in a few experienced hands, and those people don't have time to stand next to every new starter.
 
 **Video doesn't fit the job.** Try following a YouTube clip while you hold a wrench. It shows someone else's hands, somewhere else, and it never says "not that one, not yet".

@@ -1,37 +1,296 @@
 {
  "_note": "Times in evidence/recording/handoff-raw-2.mov (main take, 98.4 s). Crop excludes the LEAF HUD line.",
- "crop": [780, 900, 1258, 470],
+ "crop": [
+  780,
+  900,
+  1258,
+  470
+ ],
  "full_h": 1000,
  "split_h": 940,
  "music_db": -9,
  "segments": [
-  {"name": "hook: day one, Handoff arrives", "type": "full", "in": 2.5, "out": 11.5,
-   "overlays": [["t_dayone.png", 0.3, 4.6], ["t_expert.png", 5.0, 9.0]]},
-  {"name": "relay: expert records (L), ghost teaches back (R)", "type": "split",
-   "overlays": [["s_labels.png", 0.0, 999]],
+  {
+   "name": "pain: the apprentice, alone",
+   "type": "card",
+   "png": "person_p1.png",
+   "dur": 9.0,
+   "zoom": 0.09,
+   "grain": true,
+   "fade": 1.0
+  },
+  {
+   "name": "pain: the gap",
+   "type": "card",
+   "png": "v3_stat.png",
+   "dur": 5.0,
+   "zoom": 0.03,
+   "fade": 0.5,
+   "fadecol": "0x3a3f3c"
+  },
+  {
+   "name": "the turn: what if",
+   "type": "card",
+   "png": "person_p2.png",
+   "dur": 5.5,
+   "zoom": 0.07,
+   "grain": true,
+   "fade": 0.6
+  },
+  {
+   "name": "hook: day one, Handoff arrives",
+   "type": "full",
+   "in": 2.5,
+   "out": 11.5,
+   "overlays": [
+    [
+     "t_dayone.png",
+     0.3,
+     4.6
+    ],
+    [
+     "t_expert.png",
+     5.0,
+     9.0
+    ]
+   ]
+  },
+  {
+   "name": "relay: expert records (L), ghost teaches back (R)",
+   "type": "split",
+   "overlays": [
+    [
+     "s_labels.png",
+     0.0,
+     999
+    ]
+   ],
    "pairs": [
-    {"tag": "s_step1.png", "L": [11.5, 15.5], "R": [27.0, 34.5]},
-    {"tag": "s_step2.png", "L": [15.5, 18.5], "R": [34.5, 40.5]},
-    {"tag": "s_step3.png", "L": [18.5, 21.0], "R": [40.5, 46.5]},
-    {"tag": "s_step4.png", "L": [21.0, 27.0], "R": [46.5, 54.0]}
-   ]},
-  {"name": "follow: the ghost lets go", "type": "full", "in": 54.0, "out": 67.0,
-   "overlays": [["t_leads.png", 0.5, 7.0], ["t_fades.png", 5.5, 12.5]]},
-  {"name": "from memory: slip, block, whisper", "type": "full", "in": 67.0, "out": 87.5,
-   "overlays": [["t_noghost.png", 1.0, 8.0], ["t_notyet.png", 8.6, 13.5]]},
-  {"name": "payoff: 4/4, finale", "type": "full", "in": 87.5, "out": 96.0,
-   "overlays": [["t_yours.png", 0.8, 8.3]]},
-  {"name": "clad 1 brief", "type": "card", "png": "m1_brief.png", "dur": 3.3},
-  {"name": "clad 2 mcp build", "type": "card", "png": "m2_build.png", "dur": 3.0},
-  {"name": "clad 3 leaf", "type": "card", "png": "m3_leaf.png", "dur": 3.4},
-  {"name": "clad 4 eval", "type": "card", "png": "m4_eval.png", "dur": 2.6},
-  {"name": "end: pass it on", "type": "hold", "at": 95.5, "dur": 7.0,
-   "overlays": [["end.png", 0.3, 7.0]]}
+    {
+     "tag": "s_step1.png",
+     "L": [
+      11.5,
+      15.5
+     ],
+     "R": [
+      27.0,
+      34.5
+     ]
+    },
+    {
+     "tag": "s_step2.png",
+     "L": [
+      15.5,
+      18.5
+     ],
+     "R": [
+      34.5,
+      40.5
+     ]
+    },
+    {
+     "tag": "s_step3.png",
+     "L": [
+      18.5,
+      21.0
+     ],
+     "R": [
+      40.5,
+      46.5
+     ]
+    },
+    {
+     "tag": "s_step4.png",
+     "L": [
+      21.0,
+      27.0
+     ],
+     "R": [
+      46.5,
+      54.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "follow: the ghost lets go",
+   "type": "full",
+   "in": 54.0,
+   "out": 67.0,
+   "overlays": [
+    [
+     "t_leads.png",
+     0.5,
+     7.0
+    ],
+    [
+     "t_fades.png",
+     5.5,
+     12.5
+    ]
+   ]
+  },
+  {
+   "name": "from memory: slip, block, whisper",
+   "type": "full",
+   "in": 67.0,
+   "out": 87.5,
+   "overlays": [
+    [
+     "t_noghost.png",
+     1.0,
+     8.0
+    ],
+    [
+     "t_notyet.png",
+     8.6,
+     13.5
+    ]
+   ]
+  },
+  {
+   "name": "payoff: 4/4, finale",
+   "type": "full",
+   "in": 87.5,
+   "out": 96.0,
+   "overlays": [
+    [
+     "t_yours.png",
+     0.8,
+     8.3
+    ]
+   ]
+  },
+  {
+   "name": "vision: a living library of hands",
+   "type": "card",
+   "png": "v2_wall.png",
+   "dur": 18.8,
+   "pan": true,
+   "grain": true,
+   "fade": 0.7,
+   "overlays": [
+    [
+     "v3_library.png",
+     1.0,
+     10.2
+    ],
+    [
+     "v3_mission.png",
+     10.5,
+     18.3
+    ]
+   ]
+  },
+  {
+   "name": "process 1",
+   "type": "card",
+   "png": "v3_m1.png",
+   "dur": 3.8,
+   "zoom": 0.03,
+   "grain": true,
+   "fade": 0.45,
+   "fadecol": "0x3a3f3c"
+  },
+  {
+   "name": "process 2",
+   "type": "card",
+   "png": "v3_m2.png",
+   "dur": 3.8,
+   "zoom": 0.03,
+   "grain": true,
+   "fade": 0.45,
+   "fadecol": "0x3a3f3c"
+  },
+  {
+   "name": "process 3",
+   "type": "card",
+   "png": "v3_m3.png",
+   "dur": 3.8,
+   "zoom": 0.03,
+   "grain": true,
+   "fade": 0.45,
+   "fadecol": "0x3a3f3c"
+  },
+  {
+   "name": "process 4",
+   "type": "card",
+   "png": "v3_m4.png",
+   "dur": 3.8,
+   "zoom": 0.03,
+   "grain": true,
+   "fade": 0.45,
+   "fadecol": "0x3a3f3c"
+  },
+  {
+   "name": "end: pass it on",
+   "type": "hold",
+   "at": 95.5,
+   "dur": 7.0,
+   "overlays": [
+    [
+     "v3_end.png",
+     0.3,
+     7.0
+    ]
+   ]
+  }
  ],
  "vo": [
-  ["vo_01.wav", 0, 0.5, 0],
-  ["vo_03.wav", 1, 0.4, 0],
-  ["vo_04.wav", 1, 7.4, 0],
-  ["vo_10.wav", 4, 3.9, 0]
- ]
+  [
+   "p2.wav",
+   2,
+   0.6,
+   0
+  ],
+  [
+   "l1.wav",
+   3,
+   0.5,
+   0
+  ],
+  [
+   "e1.wav",
+   4,
+   0.5,
+   0
+  ],
+  [
+   "l2.wav",
+   7,
+   3.9,
+   0
+  ],
+  [
+   "v1.wav",
+   8,
+   0.9,
+   0
+  ],
+  [
+   "v2.wav",
+   8,
+   10.6,
+   0
+  ],
+  [
+   "p1.wav",
+   0,
+   1.0,
+   0
+  ],
+  [
+   "t1.wav",
+   9,
+   0.6,
+   0
+  ],
+  [
+   "t2.wav",
+   13,
+   1.2,
+   0
+  ]
+ ],
+ "vo_dir": "v2vo"
 }

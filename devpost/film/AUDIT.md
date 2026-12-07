@@ -30,10 +30,18 @@ These disclosures go in the upload description and the Devpost write-up, **never
   `VERIFICATION.md`), `evidence/lens-eval/overview.png` and `evidence/visual-upgrade/after-hand-rim-debug.png`.
 
 ## AI and generated media
-- **Voice is AI.** Azure AI Foundry `gpt-4o-mini-tts`: learner voice `coral`, expert voice `ash`. Three lines:
-  "Day one. I don't know which one goes first." / "I've done this a thousand times. I can't stand next to every new starter.
-  So I do it once." / "Someone showed me once. Now I can show the next person." Reused from `devpost/film/narration/`
-  (vo_01, vo_03, vo_04, vo_10), checked word for word by machine transcription. No ElevenLabs key was available.
+- **Voice is AI (v2/v3).** ElevenLabs `eleven_v3`: narrator/expert voice "George" (JBFqnCBsd6RMkjVDRZzb), learner voice
+  "Will" (bIHbv24MWmeRgasZH58o). Lines in `handoff/v2vo/lines.tsv`. v4 lines: "Her first week at the bench. The man who knew this machine retired on Friday… and everything his hands knew left with him." / "What if he had shown it once… and the ghost of his hands could teach her, forever?" / tail: "We planned it as a brief, built it with AI agents inside Lens Studio, and tested every step until it passed, three times in a row." / "One person shows it once. The next one learns it. Pass it on." The apprentice and the retired expert are illustrative characters, not real people. v1 used Azure `gpt-4o-mini-tts` (coral/ash).
+- **Statistic (pain beat):** "3.8 million US manufacturing jobs to fill by 2033. About half could go unfilled." Source: Deloitte &
+  The Manufacturing Institute, "Taking charge" (April 2024), https://themanufacturinginstitute.org/wp-content/uploads/2024/04/Digital_Skills_Report_April_2024.pdf,
+  summarised by NAM: https://www.nam.org/study-manufacturing-in-u-s-could-need-up-to-3-8-million-workers-30626/ ("more than 1.9 million
+  of the up to 3.8 million jobs … could go unfilled"). Checked on 8 Dec 2026 by reading the NAM page.
+- **AI imagery (v3):** the two opening shots of the apprentice (`handoff/person/p1.png`, `p2.png`) are photoreal AI stills from
+  Azure Foundry FLUX.2-pro, one illustrative character, animated with a slow push-in and grain. Not a real person or place.
+- **Composed frames (v3):** the vision
+  beat drifts across a wall of 14 real Preview frames from the same take, labelled "LESSON 001…" for illustration only (one recorded
+  lesson exists). Stat, process, vision and end cards follow the Skills Atlas "conductor" craft (paper bench, lime marker, coral trail),
+  set in Source Serif 4 and IBM Plex Mono (Google Fonts, OFL); `handoff/gen_v3.py`.
 - **Music is generated** by an original algorithmic synthesiser written for this film (`handoff/music.py`, numpy; no samples,
   no AI model, no third-party music). Licence-clean.
 - The Lens's own sounds (tick, lock-in, block thud, chimes, hum) were made with CLAD `ls-clad:build-sfx` (see `evidence/audio/SOUNDS.md`).
@@ -54,7 +62,13 @@ voice, then two-pass `loudnorm` to −16 LUFS integrated, −1.5 dBTP.
   From memory 67–87.5 (the slip, block and whisper); summary and finale 87.5–96; end card on a held frame at 95.5.
 - The film has no separate "blocked before the plug" beat in Trace; the block appears in From memory, after a slip.
 
-## QC (02:20 IST, 8 Dec 2026)
+## QC v3 (02:53 IST, 8 Dec 2026)
+- `devpost/video/final.mp4`: 138.5 s (2:19), 1920x1080, 30 fps. −16.4 LUFS integrated, sample peak −1.1 dBFS.
+- Transcription of the final mix (gpt-4o-transcribe-diarize, by section) matches all seven ElevenLabs lines word for word.
+- Frames checked: AI apprentice stills, stat card, real Preview footage, library wall, process cards, end card. No HUD or other windows.
+- v1 is kept as `devpost/video/final_v1.mp4` and `upload_v1.md`.
+
+## QC v1 (02:20 IST, 8 Dec 2026)
 - `devpost/video/final.mp4`: 97.3 s, 1920x1080, 30 fps H.264 + AAC 192k. Rendered on a burst VM (D16as_v5, about 4 min).
 - Loudness: −16.8 LUFS integrated, sample peak −1.1 dBFS (two-pass loudnorm target −16 / −1.5 dBTP; measured on the AAC output).
 - Speech checked by machine transcription (gpt-4o-transcribe-diarize) of the final mix: all three lines word for word.
@@ -68,3 +82,8 @@ voice, then two-pass `loudnorm` to −16 LUFS integrated, −1.5 dBTP.
 ## Open items for the lead
 - [ ] A human listens to the whole film once (music taste, mix balance). Nobody has listened to it; checks were by meter and transcription.
 - [x] The take's summary reads "4 / 4 steps · 1 retry" (seen on frames at ~88–96 s).
+
+## v4 (03:07 IST, 8 Dec 2026): 138.5 s, −16.2 LUFS, sample peak −0.5 dBFS; opening and tail narration checked by transcription
+- Opening narration now matches the apprentice on screen ("Her first week…"); the retired expert is a separate, named-by-role man.
+- The background around all Preview footage is the conductor paper bench (`cards/bg.png`), with kinetic type recoloured for a light ground.
+- Narration added over the process cards and end card. v3 is kept as `devpost/video/final_v2.mp4`.
