@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "run_id": "medium-20261208T0115",
+  "status": "not_needed",
+  "changes": [],
+  "retained_artifact_ids": [],
+  "limitations": [
+    "Medium effort: Phase C (LEAF) skipped; no project changes were made by this evaluation."
+  ]
+}

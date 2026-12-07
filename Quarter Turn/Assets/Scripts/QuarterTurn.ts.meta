@@ -1,0 +1,110 @@
+- !<AssetImportMetadata/0425ad18-2948-4b95-bf7f-9b21ac7d0bb0>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> f283f15a-cf8a-4d83-b7a5-b3858f28e204
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> f283f15a-cf8a-4d83-b7a5-b3858f28e204
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> d4b837d0-c550-41d8-90db-2a78513342df
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/d4b837d0-c550-41d8-90db-2a78513342df>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 87f2aa95-871a-4cff-bff5-59f984c244b2
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    arriveSound: false
+    bakedMaterial: false
+    blockSound: false
+    completeSound: false
+    confirmSound: false
+    finaleSound: false
+    guideMaterial: false
+    handMaterial: false
+    handMesh: false
+    handRig: false
+    humSound: false
+    knobMesh: false
+    knobTexture: false
+    lockSound: false
+    plugMesh: false
+    plugTexture: false
+    propMaterial: false
+    recStartSound: false
+    recStopSound: false
+    rigMesh: false
+    rigTexture: false
+    tickSound: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - propMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      guideMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      handRig: !<reference.ObjectPrefab> 00000000-0000-0000-0000-000000000000
+      handMesh: !<reference.ObjectPrefab> 00000000-0000-0000-0000-000000000000
+      handMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      tickSound: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      confirmSound: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      blockSound: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      completeSound: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      humSound: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      arriveSound: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      finaleSound: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      lockSound: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      recStartSound: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      recStopSound: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      bakedMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      rigMesh: !<reference.RenderMesh> 00000000-0000-0000-0000-000000000000
+      rigTexture: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      knobMesh: !<reference.RenderMesh> 00000000-0000-0000-0000-000000000000
+      knobTexture: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      plugMesh: !<reference.RenderMesh> 00000000-0000-0000-0000-000000000000
+      plugTexture: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input Asset.Material propMaterial
+    - // @input Asset.Material guideMaterial
+    - // @input Asset.ObjectPrefab handRig
+    - // @input Asset.ObjectPrefab handMesh
+    - // @input Asset.Material handMaterial
+    - // @input Asset.AudioTrackAsset tickSound
+    - // @input Asset.AudioTrackAsset confirmSound
+    - // @input Asset.AudioTrackAsset blockSound
+    - // @input Asset.AudioTrackAsset completeSound
+    - // @input Asset.AudioTrackAsset humSound
+    - // @input Asset.AudioTrackAsset arriveSound
+    - // @input Asset.AudioTrackAsset finaleSound
+    - // @input Asset.AudioTrackAsset lockSound
+    - // @input Asset.AudioTrackAsset recStartSound
+    - // @input Asset.AudioTrackAsset recStopSound
+    - // @input Asset.Material bakedMaterial
+    - // @input Asset.RenderMesh rigMesh
+    - // @input Asset.Texture rigTexture
+    - // @input Asset.RenderMesh knobMesh
+    - // @input Asset.Texture knobTexture
+    - // @input Asset.RenderMesh plugMesh
+    - // @input Asset.Texture plugTexture

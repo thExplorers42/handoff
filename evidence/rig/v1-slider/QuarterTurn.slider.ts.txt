@@ -1,0 +1,400 @@
+import { Button } from "UIKit.lspkg/Scripts/Components/Button/Button";
+import { Slider } from "UIKit.lspkg/Scripts/Components/Slider/Slider";
+import { System3 } from "UIKit.lspkg/Scripts/Themes/System-3.0/System3";
+import { ThemeService } from "UIKit.lspkg/Scripts/Themes/ThemeService";
+
+type Part = "latch" | "coupler";
+type Phase = "intro" | "ready" | "showing" | "select" | "move" | "guidedDone" | "summary";
+type Round = "guided" | "mastery";
+
+const steps: readonly { part: Part; name: string; hint: string; from: number; to: number }[] = [
+  { part: "latch", name: "Open the latch", hint: "Turn to the open mark", from: 0, to: 1 },
+  { part: "coupler", name: "Slide the plug out", hint: "Slide until the plug clears", from: 0, to: 1 },
+  { part: "coupler", name: "Seat the plug", hint: "Slide back until marks meet", from: 1, to: 0 },
+  { part: "latch", name: "Close the latch", hint: "Turn to the closed mark", from: 1, to: 0 },
+];
+
+const orderHints = [
+  "Open the latch first",
+  "Slide the plug out first",
+  "Seat the plug before closing",
+  "Close the latch to finish",
+];
+const positions = { latch: -10.5, coupler: 10.5 } as const;
+const parts: Part[] = ["latch", "coupler"];
+const green: Color = [0.51, 1, 0.64, 1];
+const ivory: Color = [1, 0.97, 0.84, 1];
+const hintColor = new vec4(1, 0.84, 0.46, 1);
+
+type Point = [number, number, number];
+type Color = [number, number, number, number];
+type Triangle = [Point, Point, Point];
+
+const graphite: Color = [0.23, 0.42, 0.59, 1];
+const slate: Color = [0.34, 0.59, 0.70, 1];
+const cyan: Color = [0.28, 0.93, 1, 1];
+const amber: Color = [1, 0.81, 0.32, 1];
+const guide: Color = [0.32, 0.87, 1, 1];
+const white = new vec4(0.94, 0.98, 1, 1);
+
+function child(parent: SceneObject, name: string, x = 0, y = 0, z = 0): SceneObject {
+  const object = global.scene.createSceneObject(name);
+  object.setParent(parent);
+  object.getTransform().setLocalPosition(new vec3(x, y, z));
+  return object;
+}
+
+function label(host: SceneObject, value: string, size: number, width: number, color = white): Text {
+  const text = host.createComponent("Component.Text") as Text;
+  text.text = value;
+  text.size = size;
+  text.weight = 600;
+  text.layoutRect = Rect.create(-width / 2, width / 2, -3.9, 3.9);
+  text.horizontalAlignment = HorizontalAlignment.Center;
+  text.verticalAlignment = VerticalAlignment.Center;
+  text.horizontalOverflow = HorizontalOverflow.Overflow;
+  text.textFill.mode = TextFillMode.Solid;
+  text.textFill.color = color;
+  text.depthTest = true;
+  return text;
+}
+
+// Unit cylinder along Z. Four segments at a 45-degree offset form a box.
+// More segments retain the round dial and knuckle profiles.
+function cylinder(segments: number): Triangle[] {
+  const result: Triangle[] = [];
+  const front: Point = [0, 0, 0.5];
+  const back: Point = [0, 0, -0.5];
+  const radius = segments === 4 ? Math.SQRT1_2 : 0.5;
+  const offset = segments === 4 ? Math.PI / 4 : 0;
+  for (let index = 0; index < segments; index++) {
+    const angle = offset + 2 * Math.PI * index / segments;
+    const next = offset + 2 * Math.PI * (index + 1) / segments;
+    const a: Point = [radius * Math.cos(angle), radius * Math.sin(angle), 0.5];
+    const b: Point = [radius * Math.cos(next), radius * Math.sin(next), 0.5];
+    const c: Point = [a[0], a[1], -0.5];
+    const d: Point = [b[0], b[1], -0.5];
+    result.push([front, a, b], [back, d, c], [a, c, d], [a, d, b]);
+  }
+  return result;
+}
+
+function buildMesh(triangles: Triangle[], color: Color, size: Point): RenderMesh {
+  const builder = new MeshBuilder([
+    { name: "position", components: 3 },
+    { name: "normal", components: 3 },
+    { name: "color", components: 4 },
+  ]);
+  builder.topology = MeshTopology.Triangles;
+  builder.indexType = MeshIndexType.UInt16;
+
+  const vertices: number[] = [];
+  const indices: number[] = [];
+  for (const triangle of triangles) {
+    const [a, b, c] = triangle.map(([x, y, z]) => new vec3(x * size[0], y * size[1], z * size[2]));
+    const normal = b.sub(a).cross(c.sub(a)).normalize();
+    for (const point of [a, b, c]) {
+      indices.push(indices.length);
+      vertices.push(point.x, point.y, point.z, normal.x, normal.y, normal.z, ...color);
+    }
+  }
+  builder.appendVerticesInterleaved(vertices);
+  builder.appendIndices(indices);
+  builder.updateMesh();
+  return builder.getMesh();
+}
+
+@component
+export class QuarterTurn extends BaseScriptComponent {
+  @input private propMaterial!: Material;
+  @input private guideMaterial!: Material;
+
+  private phase: Phase = "intro";
+  private round: Round = "guided";
+  private stepIndex = 0;
+  private retries = 0;
+  private elapsed = 0;
+  private hintTime = 0;
+  private acceptInput = false;
+  private status!: Text;
+  private issue!: Text;
+  private prompt!: Text;
+  private entry!: SceneObject;
+  private independent!: SceneObject;
+  private restart!: SceneObject;
+  private replay!: SceneObject;
+  private guidePaint!: Material;
+  private pivots = {} as Record<Part, SceneObject>;
+  private hands = {} as Record<Part, SceneObject>;
+  private markers = {} as Record<Part, SceneObject>;
+  private selected = {} as Record<Part, SceneObject>;
+  private sliders = {} as Record<Part, Slider>;
+  private targets = {} as Record<Part, SceneObject>;
+
+  onAwake(): void {
+    ThemeService.getInstance().setTheme(System3);
+    this.guidePaint = this.guideMaterial.clone();
+    this.guidePaint.mainPass.blendMode = BlendMode.Normal;
+    this.guidePaint.mainPass.depthWrite = false;
+    const rig = child(this.getSceneObject(), "Simulated Practice Rig", 0, -20, -112);
+    this.buildRig(rig);
+    this.buildControls(child(rig, "Rig Controls", 0, 0, 13));
+    const initialize = this.createEvent("DelayedCallbackEvent");
+    initialize.bind(() => {
+      this.acceptInput = true;
+      this.render();
+    });
+    initialize.reset(0);
+    this.createEvent("UpdateEvent").bind(() => this.update());
+  }
+
+  private get step() {
+    return steps[this.stepIndex];
+  }
+
+  private part(parent: SceneObject, name: string, position: Point, size: Point, color: Color, segments = 4): SceneObject {
+    const object = child(parent, name, ...position);
+    const visual = object.createComponent("Component.RenderMeshVisual") as RenderMeshVisual;
+    visual.mesh = buildMesh(cylinder(segments), color, size);
+    visual.mainMaterial = color === guide ? this.guidePaint : this.propMaterial;
+    return object;
+  }
+
+  private buildRig(rig: SceneObject): void {
+    this.part(rig, "Bench deck", [0, -2, 0], [45, 2.4, 26], graphite);
+    this.part(rig, "Bench rim", [0, -1.5, 13.2], [45, 1.1, 0.7], slate);
+    this.part(rig, "Bench stand left", [-15, -23, -5], [3.2, 40, 4.4], graphite);
+    this.part(rig, "Bench stand right", [15, -23, -5], [3.2, 40, 4.4], graphite);
+    this.part(rig, "Backplate", [0, 8, 0], [41, 17, 7], graphite);
+    this.part(rig, "Coupling seam", [0.3, 8, 3.8], [0.8, 14, 0.7], slate);
+    for (const x of [-18.8, 18.8]) {
+      for (const y of [2.5, 14]) this.part(rig, "Housing bolt", [x, y, 4], [1.25, 1.25, 0.65], ivory, 8);
+    }
+
+    const latch = child(rig, "Latch Housing", positions.latch, 8.1, 5.4);
+    this.part(latch, "Latch bezel", [0, 0, 0], [14.4, 14.4, 2.1], slate, 28);
+    const closed = this.part(latch, "Closed notch", [0, 7, 1.25], [3.4, 2.3, 1], green);
+    const open = this.part(latch, "Open notch", [7.1, 0, 1.25], [2.3, 3.4, 1], amber);
+    closed.getTransform().setLocalRotation(quat.fromEulerAngles(0, 0, Math.PI / 4));
+    open.getTransform().setLocalRotation(quat.fromEulerAngles(0, 0, Math.PI / 4));
+    this.pivots.latch = child(latch, "Latch Pivot", 0, 0, 1.65);
+    this.part(this.pivots.latch, "Latch ring", [0, 0, 0], [11.2, 11.2, 2.5], cyan, 28);
+    this.part(this.pivots.latch, "Latch hub", [0, 0, 1.4], [8.3, 8.3, 0.7], graphite, 24);
+    this.part(this.pivots.latch, "Latch grip", [0, 0, 2.0], [2.5, 8.1, 1.3], slate);
+    this.part(this.pivots.latch, "Latch index", [0, 4.9, 1.8], [1.45, 2.8, 1.05], ivory);
+    this.hands.latch = this.makeHand(this.pivots.latch, "Latch Guide", [0, 8.2, 4.35]);
+
+    const coupler = child(rig, "Coupler Housing", positions.coupler - 3.3, 8.2, 6.0);
+    this.part(coupler, "Coupler socket", [-2.2, 0, 0], [8.5, 10.6, 4], slate);
+    this.part(coupler, "Socket aperture", [-0.1, 0, 2.2], [5.4, 6.8, 0.48], graphite);
+    this.part(coupler, "Retaining rail upper", [4.5, 5.5, 1.7], [14, 1.25, 1.25], cyan);
+    this.part(coupler, "Retaining rail lower", [4.5, -5.5, 1.7], [14, 1.25, 1.25], cyan);
+    this.part(coupler, "Seat mark", [0.5, -5.5, 2.4], [1.9, 2.1, 0.75], green);
+    this.part(coupler, "Clear mark", [7.5, -5.5, 2.4], [1.9, 2.1, 0.75], amber);
+    this.pivots.coupler = child(coupler, "Coupler Pivot");
+    this.part(this.pivots.coupler, "Plug barrel", [1.3, 0, 0], [8.5, 7.5, 4.7], cyan);
+    this.part(this.pivots.coupler, "Plug tongue", [-3.8, 0, 0], [2.8, 4.4, 3.2], amber);
+    this.part(this.pivots.coupler, "Plug grip", [2.6, 0, 2.6], [5.6, 5.6, 1.2], slate);
+    this.part(this.pivots.coupler, "Plug index", [0.5, -3.8, 2.8], [1.1, 1.8, 0.65], ivory);
+    this.hands.coupler = this.makeHand(this.pivots.coupler, "Coupler Guide", [2.8, 5.4, 5.0]);
+    this.hands.coupler.getTransform().setLocalRotation(quat.fromEulerAngles(0, 0, -0.22));
+
+    for (const key of parts) {
+      this.markers[key] = this.part(rig, key + " active marker", [positions[key], 17.7, 9.4], [2.2, 2.2, 1.2], amber, 12);
+      this.selected[key] = this.part(rig, key + " practice marker", [positions[key], 17.7, 9.4], [2.2, 2.2, 1.2], green, 12);
+    }
+  }
+
+  private makeHand(parent: SceneObject, name: string, position: Point): SceneObject {
+    const hand = child(parent, name, ...position);
+    this.part(hand, "Palm", [0, 1.6, 0], [6.4, 4.7, 2.5], guide, 10);
+    this.part(hand, "Wrist", [0, 4.4, -0.6], [3.7, 3.3, 2.0], guide, 10);
+    for (let index = 0; index < 4; index++) {
+      const x = -2.3 + index * 1.55;
+      const length = 3.2 - Math.abs(index - 1.5) * 0.46;
+      this.part(hand, "Finger " + (index + 1), [x, -0.7, 0.3], [1.37, length, 1.6], guide, 10);
+      this.part(hand, "Curl " + (index + 1), [x, -2, -0.6], [1.3, 1.6, 2.15], guide, 10);
+    }
+    const thumb = this.part(hand, "Thumb", [-3.3, 0, -0.7], [1.6, 4.4, 2], guide, 10);
+    thumb.getTransform().setLocalRotation(quat.fromEulerAngles(0, 0, -0.52));
+    hand.enabled = false;
+    return hand;
+  }
+
+  private buildControls(controls: SceneObject): void {
+    controls.createComponent("Component.Canvas");
+    label(child(controls, "Fixture Label", 0, 26, 0), "SIMULATED PRACTICE RIG", 62, 46);
+    this.status = label(child(controls, "Round Status", 0, 21, 0), "", 56, 44, new vec4(0.68, 0.94, 1, 1));
+    this.prompt = label(child(controls, "Task Prompt", 0, -8, 0), "", 58, 47);
+    this.issue = label(child(controls, "In-place Feedback", 0, 13, 0.7), "", 63, 43, hintColor);
+
+    this.entry = this.button(controls, "Start Practice", "Start practice", 0, -0.8, 23, () => {
+      if (this.phase === "intro") this.demonstrate();
+    });
+    this.independent = this.button(controls, "Try Without Ghost", "Try without the ghost", 0, -0.8, 29, () => {
+      if (this.phase === "guidedDone") this.beginRound("mastery");
+    });
+    this.restart = this.button(controls, "Start Over", "Start over", 0, -0.8, 22, () => {
+      if (this.phase === "summary") this.beginRound("guided");
+    });
+    this.replay = this.button(controls, "Show Me Again", "Show me again", 0, -14.2, 24, () => {
+      if (this.round === "guided" && (this.phase === "move" || this.phase === "ready")) this.demonstrate();
+    });
+
+    for (const key of parts) {
+      const isLatch = key === "latch";
+      const x = positions[key];
+      this.targets[key] = this.button(controls, isLatch ? "Latch Target" : "Coupler Target",
+        isLatch ? "Latch" : "Coupler", x, 0.0, 16.4, () => this.selectPart(key));
+      const host = child(controls, isLatch ? "Latch Slider" : "Coupler Slider", x, 0);
+      const slider = host.createComponent(Slider.getTypeName()) as Slider;
+      slider.size = new vec3(17.5, 4.6, 1);
+      slider.onKnobMoved.add((value) => {
+        if (this.phase === "move" && this.step.part === key && slider.isDragging) this.setPart(this.step.part, value);
+      });
+      slider.onValueChange.add((value) => {
+        if (!this.acceptInput || this.phase !== "move" || this.step.part !== key) return;
+        this.setPart(this.step.part, value);
+        if (Math.abs(value - this.step.to) <= 0.001) this.finishStep();
+        else this.feedback(key, this.step.hint, this.round === "mastery");
+      });
+      this.sliders[key] = slider;
+    }
+  }
+
+  private button(parent: SceneObject, name: string, title: string, x: number, y: number,
+    width: number, action: () => void): SceneObject {
+    const host = child(parent, name, x, y);
+    const button = host.createComponent(Button.getTypeName()) as Button;
+    button.size = new vec3(width, 5.9, 1);
+    label(child(host, "Label", 0, 0, 0.8), title, 58, width);
+    button.onTriggerUp.add(() => {
+      if (this.acceptInput && host.enabled) action();
+    });
+    return host;
+  }
+
+  private beginRound(round: Round): void {
+    this.round = round;
+    this.stepIndex = 0;
+    this.retries = 0;
+    this.phase = round === "guided" ? "intro" : "select";
+    this.setPart("latch", 0);
+    this.setPart("coupler", 0);
+    this.clearFeedback();
+    this.render();
+  }
+
+  private selectPart(part: Part): void {
+    if (this.phase !== "ready" && this.phase !== "select" && this.phase !== "move") return;
+    if (part !== this.step.part) {
+      this.feedback(part, orderHints[this.stepIndex], this.round === "mastery");
+      return;
+    }
+    if (this.round === "guided") {
+      this.demonstrate();
+      return;
+    }
+    this.beginMove();
+  }
+
+  private demonstrate(): void {
+    this.phase = "showing";
+    this.elapsed = 0;
+    this.clearFeedback();
+    this.setPart(this.step.part, this.step.from);
+    this.guidePaint.mainPass.baseColor = new vec4(0.24, 0.91, 1, 0.82);
+    this.render();
+  }
+
+  private beginMove(): void {
+    this.acceptInput = false;
+    this.sliders[this.step.part].resetToValue(this.step.from);
+    this.acceptInput = true;
+    this.setPart(this.step.part, this.step.from);
+    this.clearFeedback();
+    this.phase = "move";
+    this.render();
+  }
+
+  private finishStep(): void {
+    const part = this.step.part;
+    this.setPart(part, this.step.to);
+    this.stepIndex++;
+    this.clearFeedback();
+    if (this.stepIndex === steps.length) {
+      this.phase = this.round === "guided" ? "guidedDone" : "summary";
+    } else {
+      this.phase = this.round === "guided" ? "ready" : "select";
+    }
+    this.render();
+  }
+
+  private feedback(part: Part, message: string, count: boolean): void {
+    if (count) this.retries++;
+    this.issue.text = message;
+    const x = part === "latch" ? -7 : 7;
+    this.issue.getSceneObject().getTransform().setLocalPosition(new vec3(x, 17.1, 0.7));
+    this.hintTime = 3.8;
+  }
+
+  private clearFeedback(): void {
+    this.issue.text = "";
+    this.hintTime = 0;
+  }
+
+  private setPart(part: Part, position: number): void {
+    const transform = this.pivots[part].getTransform();
+    if (part === "latch") transform.setLocalRotation(quat.fromEulerAngles(0, 0, -position * Math.PI / 2));
+    else transform.setLocalPosition(new vec3(7 * position, 0, 0));
+  }
+
+  private render(): void {
+    const phase = this.phase;
+    const active = phase === "ready" || phase === "select" || phase === "move" || phase === "showing";
+    const current = active ? this.step.part : undefined;
+    this.entry.enabled = phase === "intro";
+    this.independent.enabled = phase === "guidedDone";
+    this.restart.enabled = phase === "summary";
+    this.replay.enabled = this.round === "guided" && (phase === "ready" || phase === "move");
+    for (const part of parts) {
+      this.targets[part].enabled = active && phase !== "showing" && (phase !== "move" || current !== part);
+      this.sliders[part].getSceneObject().enabled = phase === "move" && current === part;
+      this.hands[part].enabled = phase === "showing" && current === part;
+      this.markers[part].enabled = active && this.round === "guided" && current === part && phase !== "move";
+      this.selected[part].enabled = phase === "move" && current === part;
+    }
+
+    if (phase === "intro") {
+      this.status.text = "Quarter Turn";
+      this.prompt.text = "Learn the four moves";
+    } else if (phase === "guidedDone") {
+      this.status.text = "Guided round complete";
+      this.prompt.text = "Can you do it from memory?";
+    } else if (phase === "summary") {
+      this.status.text = "Memory round complete";
+      this.prompt.text = "4 / 4 steps  ·  " + this.retries + (this.retries === 1 ? " retry" : " retries");
+    } else if (this.round === "mastery") {
+      this.status.text = "Memory round  ·  " + this.stepIndex + " / 4";
+      this.prompt.text = phase === "move" ? "Move the slider" : "Choose a part";
+    } else {
+      this.status.text = "Guided round  ·  " + (this.stepIndex + 1) + " / 4";
+      this.prompt.text = phase === "showing" ? "Watch · " + this.step.name
+        : phase === "move" ? this.step.hint : this.step.name;
+    }
+  }
+
+  private update(): void {
+    const dt = getDeltaTime();
+    if (this.hintTime > 0 && (this.hintTime -= dt) <= 0) this.clearFeedback();
+    if (this.phase !== "showing") return;
+
+    this.elapsed += dt;
+    const t = Math.max(0, Math.min(1, (this.elapsed - 0.28) / 1.15));
+    const eased = t * t * (3 - 2 * t);
+    this.setPart(this.step.part, this.step.from + (this.step.to - this.step.from) * eased);
+    const opacity = 0.82 * (1 - Math.max(0, Math.min(1, (this.elapsed - 1.5) / 0.42)));
+    this.guidePaint.mainPass.baseColor = new vec4(0.24, 0.91, 1, opacity);
+    if (this.elapsed >= 1.92) this.beginMove();
+  }
+}

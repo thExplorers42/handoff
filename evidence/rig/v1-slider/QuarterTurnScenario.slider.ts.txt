@@ -1,0 +1,107 @@
+import { DefaultLeafInteractor } from "Leaf.lspkg/Interactors/interactor/DefaultLeafInteractor";
+import { findInteractableByName } from "Leaf.lspkg/Interactors/InteractableUtils";
+import { Scenario } from "Leaf.lspkg/Scenarios/scenario/Scenario";
+import { expect } from "Leaf.lspkg/Utils/common/Expect";
+import { findSceneObjectByName, sleep } from "Leaf.lspkg/Utils/common/Utils";
+
+function object(name: string): SceneObject {
+  const target = findSceneObjectByName(name);
+  if (!target) throw new Error("Missing scene object: " + name);
+  return target;
+}
+
+function text(name: string): string {
+  const target = object(name).getComponent("Component.Text") as Text;
+  if (!target) throw new Error("Missing text component: " + name);
+  return target.text;
+}
+
+function control(name: string) {
+  const target = findInteractableByName(name, undefined, true);
+  if (!target) throw new Error("Missing enabled control: " + name);
+  return target;
+}
+
+function latchAngle(): number {
+  return Math.abs(object("Latch Pivot").getTransform().getLocalRotation().z);
+}
+
+function plugOffset(): number {
+  return object("Coupler Pivot").getTransform().getLocalPosition().x;
+}
+
+async function waitFor(label: string): Promise<void> {
+  for (let check = 0; check < 50; check++) {
+    if (object(label).enabled) return;
+    await sleep(100);
+  }
+  throw new Error("Timed out waiting for " + label);
+}
+
+@component
+export class QuarterTurnScenario extends Scenario {
+  async run(): Promise<void> {
+    const interactor = new DefaultLeafInteractor();
+    const click = async (name: string) => {
+      await waitFor(name);
+      await interactor.trigger(control(name));
+    };
+    const drag = async (name: string, direction: number) => {
+      await waitFor(name);
+      await interactor.drag(control(name), new vec3(direction * 2.5, 0, 0), 780);
+    };
+
+    expect(text("Fixture Label")).toBe("SIMULATED PRACTICE RIG");
+    expect(text("Round Status")).toBe("Quarter Turn");
+    await click("Start Practice");
+    expect(object("Latch Guide").enabled).toBeTruthy();
+    await sleep(750);
+    expect(latchAngle()).toBeGreaterThan(0.05);
+    await waitFor("Latch Slider");
+    expect(latchAngle()).toBeCloseTo(0);
+    expect(object("Latch Guide").enabled).toBeFalsy();
+
+    await click("Coupler Target");
+    expect(text("In-place Feedback")).toBe("Open the latch first");
+    expect(plugOffset()).toBeCloseTo(0);
+    await click("Show Me Again");
+    expect(object("Latch Guide").enabled).toBeTruthy();
+    await drag("Latch Slider", 1);
+    expect(latchAngle()).toBeCloseTo(Math.SQRT1_2);
+
+    await click("Coupler Target");
+    expect(object("Coupler Guide").enabled).toBeTruthy();
+    await drag("Coupler Slider", 1);
+    expect(plugOffset()).toBeCloseTo(7);
+    await click("Coupler Target");
+    await drag("Coupler Slider", -1);
+    expect(plugOffset()).toBeCloseTo(0);
+    await click("Latch Target");
+    await drag("Latch Slider", -1);
+    expect(latchAngle()).toBeCloseTo(0);
+    expect(text("Round Status")).toBe("Guided round complete");
+
+    await click("Try Without Ghost");
+    expect(text("Round Status")).toBe("Memory round  ·  0 / 4");
+    await click("Coupler Target");
+    expect(text("In-place Feedback")).toBe("Open the latch first");
+    expect(plugOffset()).toBeCloseTo(0);
+    await click("Latch Target");
+    expect(object("Latch Guide").enabled).toBeFalsy();
+    await drag("Latch Slider", 1);
+    await click("Coupler Target");
+    expect(object("Coupler Guide").enabled).toBeFalsy();
+    await drag("Coupler Slider", 1);
+    await click("Coupler Target");
+    await drag("Coupler Slider", -1);
+    await click("Latch Target");
+    await drag("Latch Slider", -1);
+
+    expect(text("Round Status")).toBe("Memory round complete");
+    expect(text("Task Prompt")).toBe("4 / 4 steps  ·  1 retry");
+    await click("Start Over");
+    expect(text("Round Status")).toBe("Quarter Turn");
+    expect(latchAngle()).toBeCloseTo(0);
+    expect(plugOffset()).toBeCloseTo(0);
+  }
+}

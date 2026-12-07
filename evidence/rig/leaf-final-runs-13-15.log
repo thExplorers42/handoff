@@ -1,0 +1,43 @@
+I [UserInputSuppressor] [ 33.889s]User input restored (4 interactors)
+I [DefaultLeafScenarioManager] [ 33.895s]PASSED: quarter_turn_lesson
+I [DefaultLeafScenarioManager] [ 33.896s][quarter_turn_lesson] PASSED
+[LeafPlugin][PluginViewModel] ✅ Scenario quarter_turn_lesson completed successfully.
+[LeafPlugin][DefaultSettingsRepository] Loading settings from "/Users/saurabh/.t3/worktrees/ar-with-specs/specs-training-d5c81b1c6c393fad/Quarter Turn/leaf_plugin_settings.json"
+[LeafPlugin][PluginViewModel] Successfully imported 0 session(s)
+I [DefaultLeafScenarioManager] [  0.235s]Register scenario: quarter_turn_lesson
+[LeafPlugin][DefaultSettingsRepository] Loading settings from "/Users/saurabh/.t3/worktrees/ar-with-specs/specs-training-d5c81b1c6c393fad/Quarter Turn/leaf_plugin_settings.json"
+[LeafPlugin][PluginViewModel] Successfully imported 0 session(s)
+I [DefaultLeafScenarioManager] [  0.220s]Register scenario: quarter_turn_lesson
+[LeafPlugin][PluginViewModel] Loaded 1 scenario(s) from preview.
+I [DefaultLeafScenarioManager] [  0.216s]Register scenario: quarter_turn_lesson
+[LeafPlugin][PluginViewModel] Loaded 1 scenario(s) from preview.
+[LeafPlugin][PluginViewModel] Running scenario: quarter_turn_lesson
+I [UserInputSuppressor] [  0.837s]User input suppressed (4 interactors)
+I [DefaultLeafScenarioManager] [  0.001s]RUNS: quarter_turn_lesson with args: []
+I [DefaultLeafScenarioManager] [  0.003s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1","__leaf__disable_user_input":"
+[QuarterTurnScenario] guided OUT needed 2 drags
+I [UserInputSuppressor] [ 38.808s]User input restored (4 interactors)
+I [DefaultLeafScenarioManager] [ 38.828s]PASSED: quarter_turn_lesson
+I [DefaultLeafScenarioManager] [ 38.828s][quarter_turn_lesson] PASSED
+[LeafPlugin][PluginViewModel] ✅ Scenario quarter_turn_lesson completed successfully.
+I [DefaultLeafScenarioManager] [  0.232s]Register scenario: quarter_turn_lesson
+[LeafPlugin][PluginViewModel] Loaded 1 scenario(s) from preview.
+[LeafPlugin][PluginViewModel] Running scenario: quarter_turn_lesson
+I [UserInputSuppressor] [  1.118s]User input suppressed (4 interactors)
+I [DefaultLeafScenarioManager] [  0.000s]RUNS: quarter_turn_lesson with args: []
+I [DefaultLeafScenarioManager] [  0.004s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1","__leaf__disable_user_input":"
+[QuarterTurnScenario] memory IN needed 2 drags
+I [UserInputSuppressor] [ 38.754s]User input restored (4 interactors)
+I [DefaultLeafScenarioManager] [ 38.801s]PASSED: quarter_turn_lesson
+I [DefaultLeafScenarioManager] [ 38.813s][quarter_turn_lesson] PASSED
+[LeafPlugin][PluginViewModel] ✅ Scenario quarter_turn_lesson completed successfully.
+I [DefaultLeafScenarioManager] [  0.226s]Register scenario: quarter_turn_lesson
+[LeafPlugin][PluginViewModel] Loaded 1 scenario(s) from preview.
+[LeafPlugin][PluginViewModel] Running scenario: quarter_turn_lesson
+I [UserInputSuppressor] [  1.463s]User input suppressed (4 interactors)
+I [DefaultLeafScenarioManager] [  0.001s]RUNS: quarter_turn_lesson with args: []
+I [DefaultLeafScenarioManager] [  0.007s]Running with runner config: {"__leaf__log_level":"INFO","__leaf__timeout_secs":"600","__leaf__diagnostic_policy":"fallback","__leaf__diagnostic_report_duration_ms":"-1","__leaf__disable_user_input":"
+I [UserInputSuppressor] [ 35.236s]User input restored (4 interactors)
+I [DefaultLeafScenarioManager] [ 35.269s]PASSED: quarter_turn_lesson
+I [DefaultLeafScenarioManager] [ 35.283s][quarter_turn_lesson] PASSED
+[LeafPlugin][PluginViewModel] ✅ Scenario quarter_turn_lesson completed successfully.

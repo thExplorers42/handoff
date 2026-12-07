@@ -1,0 +1,11 @@
+I 21:26:36.756 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  0.184s]Register scenario: quarter_turn_lesson
+I 21:26:41.038 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  0.111s]Register scenario: quarter_turn_lesson
+I 21:26:41.328 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  0.000s]RUNS: quarter_turn_lesson with args: []
+I 21:26:42.779 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] E [DefaultLeafScenarioManager] [  1.452s]FAILED: quarter_turn_lesson - ReferenceError: Property 'Text' doesn't exist
+I 21:26:42.780 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] E [DefaultLeafScenarioManager] [  1.452s][quarter_turn_lesson] FAILED - ReferenceError: Property 'Text' doesn't exist
+I 21:27:08.694 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  0.046s]Register scenario: quarter_turn_lesson
+I 21:27:09.349 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  0.028s]Register scenario: quarter_turn_lesson
+I 21:27:52.361 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  0.042s]Register scenario: quarter_turn_lesson
+I 21:27:52.491 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  0.000s]RUNS: quarter_turn_lesson with args: []
+I 21:27:58.922 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  6.432s]PASSED: quarter_turn_lesson
+I 21:27:58.922 [Preview 1] [Packages/Leaf.lspkg/Utils/common/Logger.ts:147] I [DefaultLeafScenarioManager] [  6.432s][quarter_turn_lesson] PASSED

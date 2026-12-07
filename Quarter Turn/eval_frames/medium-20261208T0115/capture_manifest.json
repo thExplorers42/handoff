@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "run_id": "medium-20261208T0115",
+  "frames_dir": "/Users/saurabh/.t3/worktrees/ar-with-specs/specs-training-d5c81b1c6c393fad/Quarter Turn/eval_frames/medium-20261208T0115",
+  "status": "complete",
+  "artifacts": [
+    {
+      "id": "overview",
+      "path": "/Users/saurabh/.t3/worktrees/ar-with-specs/specs-training-d5c81b1c6c393fad/Quarter Turn/eval_frames/medium-20261208T0115/overview.png",
+      "media_type": "image/png",
+      "source": "preview_panel",
+      "role": "primary",
+      "phase": "B2",
+      "scenario_id": null,
+      "at_seconds": 68.0,
+      "viewpoint": "default user viewpoint (preview camera at start pose, no camera moves), rig straight ahead",
+      "state": "Trace stage, step 1 of 4 ('Turn the isolator OFF'), after the ghost demonstration handed over: 'Your turn' prompt, dashed guide arc on the isolator, 'Show me again' button",
+      "width": 640,
+      "height": 640,
+      "sha256": "a7a25397065db59267797ee73fd8b8c0fe6ce1907ad94cdd3e74afe7abd17554",
+      "bytes": 395600,
+      "derived_from": [],
+      "sample_interval_seconds": null,
+      "playback_fps": null,
+      "limitations": [
+        "Taken ~10 s after the Start Practice pinch was issued (tool latency); the ghost hand demonstration had already ended. Downsampled from 1590x1590 panel capture (via 768px tool output) to 640px."
+      ],
+      "capture_origin": "requested"
+    }
+  ],
+  "primary_artifact_ids": [
+    "overview"
+  ],
+  "limitations": [
+    "One B1 probe screenshot (settled intro screen) was taken while finding the payoff and was not retained, per the medium budget.",
+    "The ghost hand mid-demonstration was not captured; the frame shows the hand-over state."
+  ]
+}

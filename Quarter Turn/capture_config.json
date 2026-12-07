@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "level": "medium",
+  "validation_state": "validated",
+  "lens": "/Users/saurabh/.t3/worktrees/ar-with-specs/specs-training-d5c81b1c6c393fad/Quarter Turn",
+  "subject": "Quarter Turn",
+  "skip_reset": false,
+  "fps": 1,
+  "max_dim": 640,
+  "method_order": [
+    "M1"
+  ],
+  "timeline": [
+    {
+      "t": 0,
+      "op": "editor_code",
+      "label": "refresh preview",
+      "why": "fresh baseline: Preview panel refresh() via Editor API"
+    },
+    {
+      "t": 0,
+      "op": "wait",
+      "ms": 45000,
+      "why": "rig arrival (~4.2 s) plus MCP latency; intro buttons become enabled only after arrival"
+    },
+    {
+      "t": 45000,
+      "op": "pinch",
+      "label": "Start Practice",
+      "why": "the Lens's own start flow into Trace stage (PreviewInteractTool Pinch, name-based target)"
+    },
+    {
+      "t": 55000,
+      "op": "shot",
+      "label": "overview",
+      "why": "single medium overview of the Trace stage on the rig"
+    }
+  ],
+  "notes": "Hand-driven through the /tmp/quarter-turn-rig-mcp wrapper (pid 23321) instead of capture_driver.py, because the caller limited MCP access to this one Lens Studio instance and capture_driver opens its own MCP client. The probe (refresh, ~6.5 s wait, Pinch Start Practice) failed with 'Interactable \"Start Practice\" is disabled' (pinch issued during the arrival); the probe screenshot (~40 s after refresh) showed the settled intro and was not retained. A second Pinch on Start Practice succeeded; the shot followed ~4.8 s after the pinch returned (~10 s after it was issued) because of tool round-trip latency, so the ghost demonstration (~2.5 s) had already finished and Trace had handed over. Default camera framing; no camera moves. No bypass of the start flow.",
+  "limitations": [
+    "The overview frame missed the ghost hand mid-turn; it shows Trace step 1 after the ghost handed over.",
+    "Single still: no motion, audio, arrival animation, Follow, From memory, block reasons, lesson library or Record a lesson were visually captured."
+  ]
+}

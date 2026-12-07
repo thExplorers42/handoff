@@ -1,0 +1,46 @@
+{
+"critic": {
+  "scores": {"alignment_of_prompt_to_result": 6, "interaction_fidelity": null, "spatial_usage": 6, "asset_quality": 7, "visual_quality": 6, "cognitive_load": 6, "overall_quality": 6, "expected_engagement": 6, "global_score": 6},
+  "comments": {
+    "alignment_of_prompt_to_result": "Labeled crafted rig is Met and Trace hand-over Partial, but the headline promises (ghost hand, drag, Follow, From memory, block reasons, Record) are all Unverified, so the score rests on what was actually seen.",
+    "interaction_fidelity": "Unassessed - no grab/drag, block, or ghost-fade was exercised (F-2); the only evidence is a Start pinch that worked and an early pinch that was silently rejected (F-5).",
+    "spatial_usage": "Guide arc, dot trail and 'Your turn' sit on the isolator itself - a real win - but a wide translucent front panel and an edge-to-edge rig (F-3) push it toward a wall of planes.",
+    "asset_quality": "Real glTF isolator with screws, perforations and a red rotary handle plus a ribbed plug read as genuine equipment, not primitives; audio configured but unheard.",
+    "visual_quality": "Clean, purposeful red/yellow/blue/green palette and legible text, dragged down by stacked translucent layers washing out the lower rig (F-4), flat baked shading, and oversized framing with legs cut off.",
+    "cognitive_load": "Stage strip, 'step 1 of 4', and on-part instruction make the task obvious; buttons that ignore taps during arrival without feedback are a needless stumble.",
+    "overall_quality": "Reweighting with interaction unassessed (asset .5, spatial .35, cognitive .15) gives ~6.5, rounded down for visual clutter; it looks finished but its core loop is unproven.",
+    "expected_engagement": "The rig invites a hand and a teaching ghost could be a showable moment, but nobody here has seen that ghost yet."
+  },
+  "global_score_rationale": "Holistic judgment anchored on the seen evidence (crafted rig, clear on-part guidance) and capped at the pass line because the central ghost-hand and drag payoff is unverified, not failed.",
+  "bottom_line": "A beautifully labeled isolator switch waiting for a ghost we were told is very realistic - we arrived ten seconds after it left.",
+  "improvements": [
+    "Evaluation prerequisite: capture the ghost hand mid-demonstration (screenshot within 1-2 s of Start practice, or a short recording) and exercise one drag plus one out-of-order block before judging the core loop.",
+    "Scale the rig down to about 70-75% and/or push it back so ISOLATOR, COUPLER and the bench legs fit inside the Spectacles field of view (F-3).",
+    "Make the rig front face more opaque or move the front UI panel below or beside the bench so the wood no longer shows through two translucent layers (F-4).",
+    "Add a subtle baked AO or rim light pass on the enclosure and modules so the red handle and plug pop against the room.",
+    "Show a visible getting-ready state on Start practice during the arrival so early pinches don't feel dead (F-5)."
+  ]
+},
+"scientist": {
+  "scores": {"alignment_of_prompt_to_result": 7, "interaction_fidelity": null, "spatial_usage": 6, "asset_quality": 7, "visual_quality": 7, "cognitive_load": 7, "overall_quality": null, "expected_engagement": null, "global_score": null},
+  "comments": {
+    "alignment_of_prompt_to_result": "Labeled crafted rig is Met; Trace hand-over, four-step procedure and lesson library are Partial with no Missing or Broken rows; ghost, drag, later stages, blocks and Record are Unverified, which is unknown, not failure.",
+    "interaction_fidelity": "Unassessed: the learner grab-and-drag and the ghost demonstration were never exercised or captured (F-1, F-2); the only interaction observed was a button pinch blocked during arrival (F-5).",
+    "spatial_usage": "Guide arc, dot trail and 'Your turn' are anchored on the isolator itself (A.5), but text floats above the rig, a 2D panel covers the bench, and the rig nearly fills the frame (F-3).",
+    "asset_quality": "Isolator handle and ribbed plug are real glTF meshes, not primitives, with no visible defects (A.1); 10 SFX are wired but none was heard.",
+    "visual_quality": "Clear color coding (red/yellow isolator, blue coupler, green/amber state) and industrial parts read well, but stacked translucent layers wash out the lower rig (F-4) and shading is flat and baked.",
+    "cognitive_load": "'Trace · step 1 of 4', 'Turn the isolator OFF' and 'Your turn' make the next action clear (overview.png); early pinches during arrival are silently ignored (F-5).",
+    "overall_quality": "Withheld: its heaviest input, Interaction Fidelity, is unassessed and the central ghost-hand payoff is unverified (F-1).",
+    "expected_engagement": "Withheld: no evidence of the ghost demonstration or hands-on drag, so the hook a user would show a friend was never observed."
+  },
+  "global_score_rationale": "Rule is 0.40×Interaction Fidelity + 0.30×Spatial + 0.20×Asset + 0.10×Cognitive Load; withheld because Interaction Fidelity, the heaviest input, is unassessed (F-1, F-2), and I won't reweight to hide that gap or guess the missing value.",
+  "bottom_line": "Beautiful isolator, clear instructions, and a ghost that left the room before the camera arrived - I can grade the lesson plan but not the teacher.",
+  "improvements": [
+    "Evaluation prerequisite: capture the Trace demonstration within 1-2 s of Start practice or record a short clip so the ghost hand's realism and translucency can be judged (F-1).",
+    "Evaluation prerequisite: exercise one learner drag of the isolator to OFF plus one out-of-order move to verify step advance and the in-place block reason.",
+    "Lens fix (F-3): scale the rig down about 25-30% or push it back about 20-30 cm so both modules fit the Spectacles field of view and the bench legs are visible.",
+    "Lens fix (F-4): make the rig front face more opaque, or drop the front UI panel below or in front of the bench edge so the wood doesn't show through two translucent layers.",
+    "Lens fix (F-5): show a visible arriving state, such as a dimmed or pulsing Start practice button, so an early pinch doesn't feel dead."
+  ]
+}
+}
